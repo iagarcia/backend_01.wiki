@@ -9,4 +9,4 @@ These instructions are for deploying a AWS virtual machine accessible by domain 
 
 These instructions are for configure the deployment environment and its services. PostgreSQL, HAProxy and Docker.
 
-## [PostgreSQL]
+## [PostgreSQL: Open Source Relational Database](https://github.com/iagarcia/backend_01/wiki/PostgreSQL:-Open-Source-Relational-Database)
