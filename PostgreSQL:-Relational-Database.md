@@ -50,3 +50,26 @@ Type:  \copyright for distribution terms
 ```
 
 # Maintenance
+
+The configuration files are generated in `/var/lib/pgsql/data/`
+```
+[ec2-user@ip-172-31-2-167 ~]$ sudo ls -la /var/lib/pgsql/data/ | grep .conf
+-rw-------.  1 postgres postgres  4516 Jan  8 23:24 pg_hba.conf
+-rw-------.  1 postgres postgres  1636 Jan  8 23:24 pg_ident.conf
+-rw-------.  1 postgres postgres    88 Jan  8 23:24 postgresql.auto.conf
+-rw-------.  1 postgres postgres 28074 Jan  8 23:24 postgresql.conf
+[ec2-user@ip-172-31-2-167 ~]$ sudo tail -n 13 /var/lib/pgsql/data/pg_hba.conf
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+# "local" is for Unix domain socket connections only
+local   all             all                                     peer
+# IPv4 local connections:
+host    all             all             127.0.0.1/32            ident
+# IPv6 local connections:
+host    all             all             ::1/128                 ident
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+local   replication     all                                     peer
+host    replication     all             127.0.0.1/32            ident
+host    replication     all             ::1/128                 ident
+```
