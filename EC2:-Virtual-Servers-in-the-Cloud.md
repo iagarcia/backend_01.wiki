@@ -1,10 +1,10 @@
 **Objective**: To set up an SSH-accessible virtual machine with static IP.
 
-### Requirements
+# Requirements
 
 An account and permissions are required to use the AWS services (Check the billing options). 
 
-### Procedures
+# Procedures
 
 Select "Launch instances" in AWS EC2 interface.
 ![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_1_interface.png)
@@ -73,7 +73,7 @@ Now that your EC2 instance has an Elastic IP, notice that the public IP has also
 ![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_17.png)
 
 
-### Maintenance
+# Maintenance
 
 To access the virtual machine:
 ```
