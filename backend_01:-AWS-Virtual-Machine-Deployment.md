@@ -83,7 +83,7 @@ To access the virtual machine:
 ```
 [iagarcia@workstation  ~] $ mkdir AWS
 [iagarcia@workstation  ~]$ cd AWS
-[iagarcia@workstation  AWS] $ cp ~/iagarciaVM_key.pem .
+[iagarcia@workstation  AWS] $ cp ~/Download/iagarciaVM_key.pem .
 [iagarcia@workstation  AWS] $ chmod 400 iagarciaVM_key.pem
 [iagarcia@workstation  AWS] $ ssh -i iagarciaVM_key.pem ec2-user@18.229.94.27
 [ec2-user@ip-172-31-2-167 ~]$ uname -snro
