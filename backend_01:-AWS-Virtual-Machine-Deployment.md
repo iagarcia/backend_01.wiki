@@ -109,7 +109,7 @@ Swap:             0B          0B          0B
 MiB Mem :    761.6 total,    472.4 free,    235.6 used,    167.7 buff/cache
 MiB Swap:      0.0 total,      0.0 free,      0.0 used.    526.0 avail Mem
 ```
-Add authorized key
+Add an authorized key
 ```
 [iagarcia@workstation AWS]$ cp ~/.ssh/id_rsa.pub mykey.txt
 [iagarcia@workstation AWS]$ scp -i iagarciaVM_key.pem mykey.txt ec2-user@18.229.94.27:~
