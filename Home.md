@@ -10,3 +10,4 @@ These instructions are for deploying a AWS virtual machine accessible by domain 
 These instructions are for configure the deployment environment and its services. PostgreSQL, HAProxy and Docker.
 
 ## [PostgreSQL: Open Source Relational Database](https://github.com/iagarcia/backend_01/wiki/PostgreSQL:-Open-Source-Relational-Database)
+## [HAProxy: Open Source TCP HTTP Load Balancer](https://github.com/iagarcia/backend_01/wiki/HAProxy:-Open-Source-TCP-HTTP-Load-Balancer)
