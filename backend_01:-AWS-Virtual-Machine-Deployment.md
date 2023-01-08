@@ -48,9 +48,34 @@ If everything is OK, then:
 
 ![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_10_confirmation.png)
 
-Now you can "View all instances"
+Now you can "View all instances". The virtual machine has been created, but the IP is dynamic.
 
 ![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_11_instance.png)
+
+Set up a public Elastic IP, so select "Allocate Elastic IP Address".
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_12.png)
+
+Just "Allocate"
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_13.png)
+
+and then an Elastic IP address has been allocated, now you can "Associate this Elastic IP address" with the virtual machine.
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_14.png)
+
+Select the instance ID and its Private IPv4 address
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_15.png)
+
+then the Elastic IP address has been associated with the instance.
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_16.png)
+
+Now that your EC2 instance has an Elastic IP, notice that the public IP has also changed.
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/EC2_17.png)
+
 
 ### Maintenance
 
