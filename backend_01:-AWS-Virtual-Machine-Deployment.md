@@ -113,7 +113,7 @@ Add authorized key
 ```
 [iagarcia@workstation AWS]$ cp ~/.ssh/id_rsa.pub mykey.txt
 [iagarcia@workstation AWS]$ scp -i iagarciaVM_key.pem mykey.txt ec2-user@18.229.94.27:~
-[iagarcia@workstation  AWS] $ ssh -i iagarciaVM_key.pem ec2-user@18.229.94.27
+[iagarcia@workstation AWS] $ ssh -i iagarciaVM_key.pem ec2-user@18.229.94.27
 [ec2-user@ip-172-31-2-167 ~]$ cat mykey.txt >> .ssh/authorized_keys
 [ec2-user@ip-172-31-2-167 ~]$ exit
 [iagarcia@workstation  AWS] $ ssh ec2-user@18.229.94.27
