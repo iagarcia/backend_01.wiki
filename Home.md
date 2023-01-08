@@ -4,3 +4,9 @@ These instructions are for deploying a AWS virtual machine accessible by domain 
 
 ## [EC2: Virtual Servers in the Cloud](https://github.com/iagarcia/backend_01/wiki/EC2:-Virtual-Servers-in-the-Cloud)
 ## [Route53: Scalable DNS and Domain Name Registration](https://github.com/iagarcia/backend_01/wiki/Route53:-Scalable-DNS-and-Domain-Name-Registration)
+
+# backend_01: Server Configuration
+
+These instructions are for configure the deployment environment and its services. PostgreSQL, HAProxy and Docker.
+
+## [PostgreSQL]
