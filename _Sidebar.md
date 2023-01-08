@@ -6,4 +6,5 @@
 # Server Configuration
 
 [PostgreSQL: Open Source Relational Database](https://github.com/iagarcia/backend_01/wiki/PostgreSQL:-Open-Source-Relational-Database)
+
 [HAProxy: Open Source TCP HTTP Load Balancer](https://github.com/iagarcia/backend_01/wiki/HAProxy:-Open-Source-TCP-HTTP-Load-Balancer)
