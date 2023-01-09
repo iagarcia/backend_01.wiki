@@ -18,6 +18,7 @@ Inside the machine run the following commands to install the service.
 [ec2-user@ip-172-31-2-167 ~]$ sudo postgresql-setup --initdb
  * Initializing database in '/var/lib/pgsql/data'
  * Initialized, logs are in /var/lib/pgsql/initdb_postgresql.log
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo systemctl enable postgresql.service
 Created symlink /etc/systemd/system/multi-user.target.wants/postgresql.service → /usr/lib/systemd/system/postgresql.service.
 
