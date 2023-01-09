@@ -4,6 +4,7 @@
 
 Superuser permissions on a Red Hat machine
 
+
 # Procedures
 
 ## Installation
@@ -12,12 +13,15 @@ Inside the machine run the following commands to install the service.
 
 ```
 [ec2-user@ip-172-31-2-167 ~]$ sudo dnf install -y postgresql-server
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo postgresql-setup --initdb
  * Initializing database in '/var/lib/pgsql/data'
  * Initialized, logs are in /var/lib/pgsql/initdb_postgresql.log
 [ec2-user@ip-172-31-2-167 ~]$ sudo systemctl enable postgresql.service
 Created symlink /etc/systemd/system/multi-user.target.wants/postgresql.service → /usr/lib/systemd/system/postgresql.service.
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo systemctl start postgresql.service
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo systemctl status postgresql.service
 ● postgresql.service - PostgreSQL database server
      Loaded: loaded (/usr/lib/systemd/system/postgresql.service; enabled; vendor preset: disabled)
@@ -36,6 +40,7 @@ Created symlink /etc/systemd/system/multi-user.target.wants/postgresql.service �
              ├─12327 "postgres: autovacuum launcher "
              ├─12328 "postgres: stats collector "
              └─12329 "postgres: logical replication launcher "
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo -u postgres psql
 could not change directory to "/home/ec2-user": Permission denied
 psql (13.7)
@@ -86,13 +91,15 @@ It can be accessed with the owner user, if it does not exist then create it.
 
 ```
 [ec2-user@ip-172-31-2-167 ~]$ sudo useradd iagarcia
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo su - iagarcia
+
 [iagarcia@ip-172-31-2-167 ~]$ psql my_project
 psql (13.7)
 Type "help" for help.
 
 my_project=> CREATE TABLE my_table(value integer);
-ERROR:  relation "my_table" already exists
+CREATE TABLE
 my_project=> DROP TABLE my_table;
 DROP TABLE
 my_project=> CREATE TABLE my_table(value integer);
@@ -121,6 +128,7 @@ The configuration files are generated in `/var/lib/pgsql/data/`
 -rw-------.  1 postgres postgres  1636 Jan  8 23:24 pg_ident.conf
 -rw-------.  1 postgres postgres    88 Jan  8 23:24 postgresql.auto.conf
 -rw-------.  1 postgres postgres 28074 Jan  8 23:24 postgresql.conf
+
 [ec2-user@ip-172-31-2-167 ~]$ sudo tail -n 13 /var/lib/pgsql/data/pg_hba.conf
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
 
@@ -136,3 +144,42 @@ local   replication     all                                     peer
 host    replication     all             127.0.0.1/32            ident
 host    replication     all             ::1/128                 ident
 ```
+To allow applications to connect with username/password replace `host all all 127.0.0.1/32 ident` with `host all all 127.0.0.1/32 md5` then restart the service.
+```
+[ec2-user@ip-172-31-2-167 ~]$ sudo tail -n 13 /var/lib/pgsql/data/pg_hba.conf
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+# "local" is for Unix domain socket connections only
+local   all             all                                     peer
+# IPv4 local connections:
+host    all             all             127.0.0.1/32            md5
+# IPv6 local connections:
+host    all             all             ::1/128                 ident
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+local   replication     all                                     peer
+host    replication     all             127.0.0.1/32            ident
+host    replication     all             ::1/128                 ident
+
+[ec2-user@ip-172-31-2-167 ~]$ sudo systemctl restart postgresql
+
+[ec2-user@ip-172-31-2-167 ~]$ sudo systemctl status postgresql
+● postgresql.service - PostgreSQL database server
+     Loaded: loaded (/usr/lib/systemd/system/postgresql.service; enabled; vendor preset: disabled)
+     Active: active (running) since Mon 2023-01-09 00:42:22 UTC; 4s ago
+    Process: 13216 ExecStartPre=/usr/libexec/postgresql-check-db-dir postgresql (code=exited, status=0/SUCCESS)
+   Main PID: 13218 (postmaster)
+      Tasks: 8 (limit: 4384)
+     Memory: 17.1M
+        CPU: 39ms
+     CGroup: /system.slice/postgresql.service
+             ├─13218 /usr/bin/postmaster -D /var/lib/pgsql/data
+             ├─13219 "postgres: logger "
+             ├─13221 "postgres: checkpointer "
+             ├─13222 "postgres: background writer "
+             ├─13223 "postgres: walwriter "
+             ├─13224 "postgres: autovacuum launcher "
+             ├─13225 "postgres: stats collector "
+             └─13226 "postgres: logical replication launcher "
+```
+
