@@ -44,7 +44,6 @@ Jan 09 01:07:53 ip-172-31-2-167.sa-east-1.compute.internal haproxy[13535]: [WARN
 Jan 09 01:07:54 ip-172-31-2-167.sa-east-1.compute.internal haproxy[13535]: [WARNING]  (13535) : Server app/app4 is D>
 Jan 09 01:07:54 ip-172-31-2-167.sa-east-1.compute.internal haproxy[13535]: [ALERT]    (13535) : backend 'app' has no>
 ```
-Configure server stats. Modify the configuration file, only keep 
 
 # Maintenance
 
@@ -104,3 +103,5 @@ Then disable SELinux and restart the service.
 
 ```
 Now you can visit `http://<SERVER_IP>/haproxy` to access the stats page.
+
+![](https://github.com/iagarcia/backend_01/blob/main/documentation/HAProxy_stats.png)
