@@ -4,6 +4,7 @@
 
 Superuser permissions on a Red Hat machine
 
+***
 
 # Procedures
 
@@ -118,6 +119,8 @@ my_project=> \dS my_table;
  value  | integer |           |          | 
 
 ```
+
+***
 
 # Maintenance
 
