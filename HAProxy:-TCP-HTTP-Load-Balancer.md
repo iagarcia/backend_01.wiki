@@ -48,6 +48,59 @@ Configure server stats. Modify the configuration file, only keep
 
 # Maintenance
 
+## Set up stats page
+
+The configuration file is located at `/etc/haproxy/haproxy.cfg`, keep `global` and `default` statements and replace the others with the following to provide the stats page in the path `/haproxy` for the `admin` user.
+
 ```
-[ec2-user@ip-172-31-2-167 ~]$ sudo firewall-cmd --permanent --zone=public --add-port=1936/tcp 
+listen stats
+        bind                    127.0.0.1:1936
+        mode                    http
+        log                     global
+
+        maxconn                 10
+        timeout client          100s
+        timeout server          100s
+        timeout connect         100s
+        timeout queue           100s
+
+        stats enable
+        stats hide-version
+        stats refresh           30s
+        stats show-node
+        stats auth              admin:pwd
+        stats uri               /haproxy
+
+frontend web_server
+        mode                    http
+        option                  httplog
+        bind                    *:80
+        acl haproxy_acl         path_beg /haproxy
+        use_backend             haproxy_stats           if haproxy_acl
+        default_backend         haproxy_stats
+
+backend haproxy_stats
+        mode                    http
+        server haproxy_stats    127.0.0.1:1936 check
 ```
+Then disable SELinux and restart the service.
+```
+[ec2-user@ip-172-31-2-167 ~]$ sudo setenforce 0
+
+[ec2-user@ip-172-31-2-167 ~]$ sudo systemctl restart haproxy
+
+[ec2-user@ip-172-31-2-167 ~]$ systemctl status haproxy
+● haproxy.service - HAProxy Load Balancer
+     Loaded: loaded (/usr/lib/systemd/system/haproxy.service; enabled; vendor preset: disabled)
+     Active: active (running) since Mon 2023-01-09 02:09:06 UTC; 3s ago
+    Process: 1371 ExecStartPre=/usr/sbin/haproxy -f $CONFIG -f $CFGDIR -c -q $OPTIONS (code=exited, status=0/SUCCESS)
+   Main PID: 1373 (haproxy)
+      Tasks: 2 (limit: 4384)
+     Memory: 4.1M
+        CPU: 19ms
+     CGroup: /system.slice/haproxy.service
+             ├─1373 /usr/sbin/haproxy -Ws -f /etc/haproxy/haproxy.cfg -f /etc/haproxy/conf.d -p /run/haproxy.pid
+             └─1375 /usr/sbin/haproxy -Ws -f /etc/haproxy/haproxy.cfg -f /etc/haproxy/conf.d -p /run/haproxy.pid
+
+```
+Now you can visit `http://<SERVER_IP>/haproxy` to access the stats page.
