@@ -6,6 +6,8 @@ Superuser permissions on a Red Hat machine
 
 # Procedures
 
+## Installation
+
 Inside the machine run the following commands to install the service.
 
 ```
@@ -47,6 +49,67 @@ Type:  \copyright for distribution terms
        \? for help with psql commands
        \g or terminate with semicolon to execute query
        \q to quit
+```
+
+## User Creation and Database Creation
+
+Inside the psql console run the following commands to create user and database.
+
+```
+postgres=# CREATE USER iagarcia WITH PASSWORD 'iagarcia';
+CREATE ROLE
+postgres=# CREATE DATABASE my_project OWNER iagarcia;
+CREATE DATABASE
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of 
+-----------+------------------------------------------------------------+-----------
+ iagarcia  |                                                            | {}
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+
+postgres=# \l
+                                  List of databases
+    Name    |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+------------+----------+----------+-------------+-------------+-----------------------
+ my_project | iagarcia | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
+ postgres   | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
+ template0  | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/postgres          +
+            |          |          |             |             | postgres=CTc/postgres
+ template1  | postgres | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/postgres          +
+            |          |          |             |             | postgres=CTc/postgres
+(4 rows)
+```
+
+## Enter the database and manage tables
+
+It can be accessed with the owner user, if it does not exist then create it.
+
+```
+[ec2-user@ip-172-31-2-167 ~]$ sudo useradd iagarcia
+[ec2-user@ip-172-31-2-167 ~]$ sudo su - iagarcia
+[iagarcia@ip-172-31-2-167 ~]$ psql my_project
+psql (13.7)
+Type "help" for help.
+
+my_project=> CREATE TABLE my_table(value integer);
+ERROR:  relation "my_table" already exists
+my_project=> DROP TABLE my_table;
+DROP TABLE
+my_project=> CREATE TABLE my_table(value integer);
+CREATE TABLE
+my_project=> \dt
+          List of relations
+ Schema |   Name   | Type  |  Owner   
+--------+----------+-------+----------
+ public | my_table | table | iagarcia
+(1 row)
+
+my_project=> \dS my_table;
+              Table "public.my_table"
+ Column |  Type   | Collation | Nullable | Default 
+--------+---------+-----------+----------+---------
+ value  | integer |           |          | 
+
 ```
 
 # Maintenance
