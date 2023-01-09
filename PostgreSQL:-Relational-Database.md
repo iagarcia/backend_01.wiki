@@ -147,7 +147,7 @@ local   replication     all                                     peer
 host    replication     all             127.0.0.1/32            ident
 host    replication     all             ::1/128                 ident
 ```
-To **allow applications to connect with username/password replace** `host all all 127.0.0.1/32 ident` with `host all all 127.0.0.1/32 md5` then restart the service.
+To **allow applications to connect with username/password** replace `host all all 127.0.0.1/32 ident` with `host all all 127.0.0.1/32 md5` then restart the service.
 ```
 [ec2-user@ip-172-31-2-167 ~]$ sudo tail -n 13 /var/lib/pgsql/data/pg_hba.conf
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
