@@ -125,6 +125,8 @@ my_project=> \dS my_table;
 
 # Maintenance
 
+## Allow connections
+
 The configuration files are generated in `/var/lib/pgsql/data/`
 ```
 [ec2-user@ip-172-31-2-167 ~]$ sudo ls -la /var/lib/pgsql/data/ | grep .conf
