@@ -9,4 +9,4 @@
 
 [HAProxy: TCP HTTP Load Balancer](https://github.com/iagarcia/backend_01/wiki/HAProxy:-TCP-HTTP-Load-Balancer)
 
-[Docker: Containerized Development](https://github.com/iagarcia/backend_01/wiki/Docker:-Containerized-Development)
+[Kubernetes: Containerized Development](https://github.com/iagarcia/backend_01/wiki/Docker:-Containerized-Development)
